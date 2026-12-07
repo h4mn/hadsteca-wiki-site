@@ -1,0 +1,90 @@
+/* Identidade visual "enciclopédia" sobre o Material (ADR-0009).
+   Asset de tema — não é conteúdo de wiki; incluído via extra_css. */
+:root {
+  --wiki-link: #3366cc;
+  --wiki-red: #d73333;
+  --wiki-box: #f8f9fa;
+  --wiki-line: #a2a9b1;
+}
+
+/* Header branco com linha inferior (topo da Wikipedia) */
+.md-header { background: #fff !important; box-shadow: 0 1px 0 var(--wiki-line); }
+.md-header .md-header__title, .md-header .md-header__topic { color: #202122 !important; font-weight: 600; }
+.md-header .md-logo svg, .md-header .md-icon svg { fill: #202122; }
+
+/* Links estilo wiki: azul, underline no hover */
+.md-typeset a { color: var(--wiki-link); }
+.md-typeset a:hover { color: var(--wiki-link); text-decoration: underline; }
+
+/* Headings serif e linha sob o título — marca registrada da enciclopédia */
+.md-typeset h1, .md-typeset h2, .md-typeset h3 {
+  font-family: Georgia, 'Liberation Serif', 'Times New Roman', serif;
+  font-weight: 400;
+}
+.md-typeset h1 { border-bottom: 1px solid var(--wiki-line); padding-bottom: 4px; }
+
+/* Corpo mais largo e denso */
+.md-grid { max-width: 1440px; }
+.md-typeset { line-height: 1.68; font-size: .78rem; }
+
+/* Tagline itálica sob o título */
+.tagline-wiki { color: #54595d; font-style: italic; font-size: .74rem; margin-top: -8px; }
+
+/* Admonitions viram caixas de predefinição: borda cinza, fundo claro, sem cor gritada */
+.md-typeset .admonition, .md-typeset details {
+  border: 1px solid #c8ccd1 !important;
+  border-left: 1px solid #c8ccd1 !important;
+  background: var(--wiki-box) !important;
+  box-shadow: none !important;
+  font-size: .7rem;
+}
+.md-typeset .admonition-title, .md-typeset summary {
+  background: transparent !important;
+  border-bottom: 1px solid #e6e6ea;
+  font-weight: 600;
+  color: #202122 !important;
+}
+
+/* Links de classe wiki-red — pintados pelo hook pra página não-validada */
+.wiki-red, .wiki-red:hover { color: var(--wiki-red) !important; text-decoration: none; cursor: default; }
+
+/* Infobox flutuante à direita — o componente icônico da enciclopédia */
+.infobox {
+  float: right;
+  width: 240px;
+  margin: 4px -10px 12px 18px;
+  border: 1px solid var(--wiki-line);
+  background: var(--wiki-box);
+  font-size: .68rem;
+  padding: 6px 10px;
+  border-radius: 2px;
+}
+.infobox strong:first-child {
+  display: block;
+  text-align: center;
+  background: #eaecf0;
+  margin: -6px -10px 6px;
+  padding: 4px;
+}
+.infobox ul { margin: 0; padding-left: 0 !important; list-style: none !important; }
+.infobox li { margin: 1px 0 !important; display: flex; justify-content: space-between; gap: 8px; }
+
+/* Caixa "Índice" no corpo — sumário à Wikipedia */
+.wiki-indice {
+  display: inline-block;
+  border: 1px solid var(--wiki-line);
+  background: var(--wiki-box);
+  padding: 6px 16px;
+  font-size: .72rem;
+  margin: 8px 0 14px;
+}
+.wiki-indice p { margin: 0 !important; }
+.wiki-indice ol, .wiki-indice ul { margin: 2px 0 0 !important; }
+
+/* h2 com linha fina (títulos de seção da enciclopédia) */
+.md-typeset h2 { border-bottom: 1px solid var(--wiki-line); padding-bottom: 2px; }
+
+/* Tabelas wikitable: bordas #a2a9b1 e cabeçalho cinza */
+.md-typeset table { border: 1px solid var(--wiki-line) !important; box-shadow: none !important; font-size: .7rem; }
+.md-typeset table th { background: #eaecf0 !important; color: #202122 !important; }
+.md-typeset table th, .md-typeset table td { border: 1px solid var(--wiki-line) !important; }

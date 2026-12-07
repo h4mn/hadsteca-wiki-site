@@ -1,0 +1,120 @@
+/* Skin Vector 2022 da Hadsteca — recriação fiel (base GPL Wikimedia, adaptada ao
+   build estático MkDocs, ADR-0011/rota wiki). Tema: none + este CSS. */
+:root {
+  --fundo: #f8f9fa; --papel: #fff; --tinta: #202122; --tinta-fraca: #54595d;
+  --linha: #a2a9b1; --linha-suave: #eaecf0; --link: #3366cc; --link-visit: #6b4ba1;
+  --red: #d73333; --amber: #b45309; --caixa: #f8f9fa;
+  --serif: 'Linux Libertine', Georgia, 'Times New Roman', serif;
+  --sans: sans-serif, 'Segoe UI';
+}
+body[data-color="dark"] {
+  --fundo: #101418; --papel: #22262a; --tinta: #eaecf0; --tinta-fraca: #a2a9b1;
+  --linha: #54595d; --linha-suave: #2c3237; --link: #7fabeb; --link-visit: #b0a0e8;
+  --red: #ff6e6e; --amber: #f5a623; --caixa: #2c3237;
+}
+@media (prefers-color-scheme: dark) {
+  body[data-color="auto"] {
+    --fundo: #101418; --papel: #22262a; --tinta: #eaecf0; --tinta-fraca: #a2a9b1;
+    --linha: #54595d; --linha-suave: #2c3237; --link: #7fabeb; --link-visit: #b0a0e8;
+    --red: #ff6e6e; --amber: #f5a623; --caixa: #2c3237;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--tinta); font-family: var(--sans); font-size: 14px; }
+body[data-textsize="small"] .v-conteudo { font-size: 13px; }
+body[data-textsize="large"] .v-conteudo { font-size: 16.5px; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- header ---------- */
+.v-header { display: flex; align-items: center; gap: 14px; padding: 10px 16px;
+  background: var(--papel); border-bottom: 1px solid var(--linha-suave); position: sticky; top: 0; z-index: 10; }
+.v-icone { background: none; border: none; font-size: 16px; color: var(--tinta); cursor: pointer; }
+.v-logo { color: var(--tinta); font-size: 15px; display: flex; align-items: center; gap: 4px; }
+.v-logo:hover { text-decoration: none; }
+.v-search { flex: 0 1 480px; margin: 0 auto; display: flex; position: relative; }
+.v-search input { flex: 1; border: 1px solid var(--linha); border-radius: 2px 0 0 2px;
+  padding: 6px 10px; font-size: 13px; background: var(--papel); color: var(--tinta); }
+.v-search button { border: 1px solid var(--linha); border-left: none; border-radius: 0 2px 2px 0;
+  background: var(--fundo); padding: 6px 12px; font-size: 13px; color: var(--tinta); cursor: pointer; }
+.v-search-results { position: absolute; top: 100%; left: 0; right: 0; background: var(--papel);
+  border: 1px solid var(--linha); z-index: 30; max-height: 300px; overflow: auto; }
+.v-search-results a { display: block; padding: 6px 10px; }
+.v-search-results a:hover { background: var(--linha-suave); }
+.v-user { margin-left: auto; display: flex; gap: 12px; font-size: 13px; align-items: center; }
+.v-user-nome { color: var(--tinta-fraca); }
+
+/* ---------- layout 3 colunas ---------- */
+.v-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr) 210px; gap: 26px;
+  max-width: 1500px; margin: 0 auto; padding: 14px 20px 60px; }
+body[data-width="wide"] .v-layout { max-width: none; }
+.v-contents, .v-appearance { font-size: 12.5px; padding-top: 26px; }
+.v-painel-titulo { font-weight: 600; color: var(--tinta); padding: 6px 0; border-bottom: 1px solid var(--linha-suave);
+  display: flex; justify-content: space-between; align-items: center; }
+.v-hide { background: var(--linha-suave); border: none; border-radius: 2px; font-size: 11px; padding: 1px 6px; cursor: pointer; color: var(--tinta); }
+.escondido { display: none !important; }
+.v-toc, .v-nav { display: flex; flex-direction: column; padding: 4px 0 12px; }
+.v-toc a, .v-nav a, .v-nav-secao { padding: 3px 0; }
+.v-sub { padding-left: 12px !important; }
+.v-nav-secao { color: var(--tinta-fraca); font-weight: 600; }
+
+/* ---------- corpo ---------- */
+.v-body { background: var(--papel); border: 1px solid var(--linha-suave); padding: 22px 34px 30px; }
+.v-titulo { font-family: var(--serif); font-weight: 400; font-size: 1.9rem; margin: 0 0 4px;
+  border-bottom: 1px solid var(--linha); padding-bottom: 3px; color: var(--tinta); }
+.v-tabs { display: flex; border-bottom: 1px solid var(--linha-suave); margin-bottom: 16px; }
+.v-tab { padding: 6px 12px; font-size: 13px; color: var(--link); }
+.v-tab.v-ativa { color: var(--tinta); border-bottom: 2px solid var(--tinta); font-weight: 600; }
+.v-tabs-direita { margin-left: auto; display: flex; }
+.v-pontos { font-weight: 700; }
+.v-conteudo { line-height: 1.7; font-size: 14px; }
+.v-conteudo h1, .v-conteudo h2, .v-conteudo h3, .v-conteudo h4 {
+  font-family: var(--serif); font-weight: 400; color: var(--tinta); margin: 22px 0 8px; }
+.v-conteudo h1 { font-size: 1.6rem; border-bottom: 1px solid var(--linha); padding-bottom: 2px; }
+.v-conteudo h2 { font-size: 1.35rem; border-bottom: 1px solid var(--linha); padding-bottom: 2px; }
+.v-conteudo h3 { font-size: 1.12rem; }
+.v-conteudo p { margin: 10px 0; }
+.v-conteudo code { background: var(--linha-suave); padding: 1px 5px; border-radius: 2px; font-size: .92em; }
+.v-conteudo .tagline-wiki, .v-conteudo em:first-child { color: var(--tinta-fraca); }
+
+/* wikitable */
+.v-conteudo table { border-collapse: collapse; font-size: .95em; margin: 10px 0; }
+.v-conteudo table th { background: #eaecf0; color: var(--tinta); }
+body[data-color="dark"] .v-conteudo table th, body[data-color="auto"] .v-conteudo table th { background: var(--linha-suave); }
+.v-conteudo table th, .v-conteudo table td { border: 1px solid var(--linha); padding: 5px 12px; text-align: left; }
+
+/* predefinições (admonition) como caixas wiki */
+.v-conteudo .admonition, .v-conteudo details { border: 1px solid var(--linha); background: var(--caixa);
+  box-shadow: none !important; font-size: .95em; padding: 8px 14px; border-radius: 2px; }
+.v-conteudo .admonition-title, .v-conteudo summary { background: transparent !important; font-weight: 600;
+  color: var(--tinta) !important; border-bottom: 1px solid var(--linha-suave); padding: 2px 0 4px; }
+
+/* infobox + índice + redlink */
+.infobox { float: right; width: 250px; margin: 4px -12px 14px 20px; border: 1px solid var(--linha);
+  background: var(--caixa); font-size: 12.5px; padding: 0 10px 6px; }
+.infobox strong:first-child { display: block; text-align: center; background: var(--linha-suave);
+  margin: 0 -10px 8px; padding: 5px; font-size: 13.5px; }
+.infobox ul { margin: 0; padding-left: 0 !important; list-style: none !important; }
+.infobox li { margin: 2px 0 !important; }
+.wiki-indice { display: inline-block; border: 1px solid var(--linha); background: var(--caixa);
+  padding: 6px 18px; font-size: 13px; margin: 8px 0 16px; }
+.wiki-indice p { margin: 0 !important; }
+.wiki-red, .wiki-red:hover { color: var(--red) !important; text-decoration: none; cursor: default; }
+/* experimento âmbar (07/12, Lead): existente-não-validada ≠ quebrada —
+   âmbar = "aguardando aprovação" (existe); vermelho = página não existe ainda.
+   Promoção a canônico só com screenshot aprovado do Lead (regra 11). */
+.wiki-amber, .wiki-amber:hover { color: var(--amber) !important; text-decoration: none; cursor: default; }
+
+/* categorias + footer */
+.v-categorias { border-top: 1px solid var(--linha); margin-top: 22px; padding-top: 6px;
+  font-size: 12.5px; color: var(--tinta-fraca); display: flex; gap: 14px; }
+.v-footer { border-top: 1px solid var(--linha-suave); margin-top: 14px; padding-top: 10px;
+  font-size: 12px; color: var(--tinta-fraca); }
+
+/* responsivo */
+@media (max-width: 1100px) {
+  .v-layout { grid-template-columns: 1fr; }
+  .v-contents, .v-appearance { display: none; }
+  .v-contents.aberto { display: block; }
+  .infobox { float: none; width: auto; margin: 8px 0; }
+}

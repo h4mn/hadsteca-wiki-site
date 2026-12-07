@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title> preview visual — Hadsteca</title>
+<link rel="stylesheet" href="../css/vector-2022.css">
+<script defer src="../js/vector.js"></script>
+</head>
+<body data-color="auto" data-textsize="standard" data-width="standard">
+
+<header class="v-header">
+  <button id="btn-menu" class="v-icone" title="Sumário">☰</button>
+  <a class="v-logo" href="/"><span class="v-estrela">⭐</span> <b>Hadsteca</b></a>
+  <form class="v-search" onsubmit="return false;">
+    <input id="v-search-input" type="search" placeholder="Search Hadsteca" autocomplete="off">
+    <button type="button" onclick="return false;">Search</button>
+    <div id="v-search-results" class="v-search-results" hidden></div>
+  </form>
+  <nav class="v-user">
+    <a href="https://github.com/h4mn/hadsteca-wiki" target="_blank">Repositório</a>
+    <span class="v-user-nome">Lead</span>
+  </nav>
+</header>
+
+<div class="v-layout">
+
+  <aside class="v-contents" id="v-contents">
+    <div class="v-painel-titulo">Contents <button class="v-hide" data-hide="v-contents">hide</button></div>
+    
+    <nav class="v-toc">
+      
+        <a href="#hadsteca-biblioteca-de-aprendizados">Hadsteca — biblioteca de aprendizados</a>
+        <a class="v-sub" href="#comece-por-aqui">Comece por aqui</a><a class="v-sub" href="#areas-da-biblioteca">Áreas da biblioteca</a><a class="v-sub" href="#regras-da-casa">Regras da casa</a><a class="v-sub" href="#mapa-do-repositorio">Mapa do repositório</a>
+      
+    </nav>
+    
+    <div class="v-painel-titulo">Navegação</div>
+    <nav class="v-nav">
+      
+        <a href="./"> preview visual</a>
+      
+    </nav>
+  </aside>
+
+  <main class="v-body">
+    <h1 class="v-titulo"> preview visual</h1>
+    <div class="v-tabs">
+      <span class="v-tab v-ativa">Page</span>
+      <a class="v-tab" href="https://github.com/h4mn/hadsteca-wiki/issues" target="_blank">Discussion</a>
+      <span class="v-tabs-direita">
+        <span class="v-tab v-ativa">Read</span>
+        <a class="v-tab" href="https://github.com/h4mn/hadsteca-wiki/edit/main/wiki/_preview-visual.md" target="_blank">Edit</a>
+        <a class="v-tab" href="https://github.com/h4mn/hadsteca-wiki/commits/main/wiki/_preview-visual.md" target="_blank">View history</a>
+        <a class="v-tab v-pontos" href="https://github.com/h4mn/hadsteca-wiki/blob/main/wiki/_preview-visual.md" target="_blank" title="Código-fonte">⋮</a>
+      </span>
+    </div>
+    <article class="v-conteudo">
+      <!-- PRÉVIA FERRAMENTAL (07/12): replica o corpo de wiki/index.md pra o Lead
+     validar o visual no serve (:8018) SEM flipar nada antecipadamente.
+     Após o flip das reais (wiki-starting 2.4), ESTE ARQUIVO SAI DO BUILD.
+     Conteúdo abaixo = wiki/index.md verbatim. -->
+
+<h1 id="hadsteca-biblioteca-de-aprendizados">Hadsteca — biblioteca de aprendizados</h1>
+<p><em>Da Hadsteca, a biblioteca livre dos aprendizados de Jogos Digitais da Fatec
+Americana — feita na cara da enciclopédia que formou os seus leitores.</em></p>
+<div class="infobox">
+<p><strong>Hadsteca</strong>
+- Casa: Fatec Americana — Jogos Digitais
+- Criada: 2026-12-06
+- Motor: MkDocs + skin Vector 2022 própria (ADR-0012)
+- Gate de publicação: flip do Lead (ADR-0008)
+- Paradigma: <code>raw/</code> imutável → wiki destilada (ADR-0001)</p>
+</div>
+<div class="wiki-indice">
+<p><strong>Índice</strong></p>
+<ol>
+<li><a href="#comece-por-aqui">Comece por aqui</a></li>
+<li><a href="#areas-da-biblioteca">Áreas da biblioteca</a></li>
+<li><a href="#regras-da-casa">Regras da casa</a></li>
+<li><a href="#mapa-do-repositorio">Mapa do repositório</a></li>
+</ol>
+</div>
+<p>A <strong>Hadsteca</strong> é a biblioteca dos aprendizados do curso de Jogos Digitais:
+cada disciplina destilada em páginas de tópico canônicas, cada aula linkando
+pro tópico, cada afirmação rastreável até a fonte bruta preservada em <code>raw/</code>.
+Consultável por humanos e por LLMs — o site que você lê agora é a camada
+pública; o repositório é a fonte.</p>
+<h2 id="comece-por-aqui">Comece por aqui</h2>
+<ul>
+<li><strong>Rota de entrada</strong> — a <span class="wiki-amber" title="aguardando aprovação">matriz curricular</span>:
+  as disciplinas do curso, semestre a semestre, cada uma apontando pra seus
+  tópicos e páginas de aula</li>
+<li><strong>Tutorial</strong> — <em>sua primeira página na wiki</em>
+  (<span class="wiki-red" title="página não existe ainda">tutorial/primeira-pagina.md</span>): lição guiada
+  pra escrever e publicar a sua primeira página, com vitória no fim
+  <em>(em construção — aguardando aprovação)</em></li>
+<li><strong>Como este lugar funciona</strong> — as <a href="#regras-da-casa">regras da casa</a>, mais abaixo</li>
+</ul>
+<h2 id="areas-da-biblioteca">Áreas da biblioteca</h2>
+<table>
+<thead>
+<tr>
+<th>Área</th>
+<th>O que mora lá</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aula/</code></td>
+<td>Síntese por disciplina — a rota de entrada é a matriz curricular</td>
+</tr>
+<tr>
+<td><code>gamedev/</code></td>
+<td>Tópicos transversais: <code>unity/</code> · <code>web-jogo/</code> · <code>android/</code></td>
+</tr>
+<tr>
+<td><code>backend/</code></td>
+<td>Python, PHP, servidor, deploy</td>
+</tr>
+<tr>
+<td><code>projeto/</code></td>
+<td>1 pasta por jogo: lições, decisões, post-mortem</td>
+</tr>
+<tr>
+<td><code>anexo/</code></td>
+<td>Imagens e diagramas do conteúdo</td>
+</tr>
+</tbody>
+</table>
+<h2 id="regras-da-casa">Regras da casa</h2>
+<p>1 página pode carregar N conceitos — as <code>tags</code> do frontmatter formam a
+taxonomia da biblioteca. Nome de arquivo é estável: mudou de lugar, quebrou
+todo link que apontava. Tópico é canônico; página de aula só linka pro tópico.
+<code>raw/</code> guarda a fonte bruta e <strong>nunca</strong> é editado — a wiki destila e cita;
+desconfiança de qualquer afirmação se resolve indo ao <code>raw/</code>, nunca editando.
+Link de página ainda não validada pelo Lead aparece destacado — <em>aguardando
+aprovação</em>, como na enciclopédia que inspirou o visual.</p>
+<h2 id="mapa-do-repositorio">Mapa do repositório</h2>
+<table>
+<thead>
+<tr>
+<th>Pasta</th>
+<th>O que mora lá</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aula/</code></td>
+<td>Síntese por disciplina — rota de entrada</td>
+</tr>
+<tr>
+<td><code>gamedev/</code></td>
+<td>Tópicos transversais por plataforma</td>
+</tr>
+<tr>
+<td><code>backend/</code></td>
+<td>Serviços e lógica de servidor</td>
+</tr>
+<tr>
+<td><code>projeto/</code></td>
+<td>Aprendizados de jogos construídos</td>
+</tr>
+<tr>
+<td><code>anexo/</code></td>
+<td>Mídia do conteúdo</td>
+</tr>
+</tbody>
+</table>
+    </article>
+    <div class="v-categorias">
+      <span class="v-red">Categoria:projeto</span>
+    </div>
+    <footer class="v-footer">
+      
+      Page served statically from the <a href="https://github.com/h4mn/hadsteca-wiki" target="_blank">Hadsteca repository</a>.
+    </footer>
+  </main>
+
+  <aside class="v-appearance" id="v-appearance">
+    <div class="v-painel-titulo">Appearance <button class="v-hide" data-hide="v-appearance">hide</button></div>
+    <div class="v-grupo"><b>Text</b>
+      <label><input type="radio" name="v-textsize" value="small">Small</label>
+      <label><input type="radio" name="v-textsize" value="standard" checked>Standard</label>
+      <label><input type="radio" name="v-textsize" value="large">Large</label>
+    </div>
+    <div class="v-grupo"><b>Width</b>
+      <label><input type="radio" name="v-width" value="standard" checked>Standard</label>
+      <label><input type="radio" name="v-width" value="wide">Wide</label>
+    </div>
+    <div class="v-grupo"><b>Color (beta)</b>
+      <label><input type="radio" name="v-color" value="auto" checked>Automatic</label>
+      <label><input type="radio" name="v-color" value="light">Light</label>
+      <label><input type="radio" name="v-color" value="dark">Dark</label>
+    </div>
+  </aside>
+
+</div>
+</body>
+</html>
